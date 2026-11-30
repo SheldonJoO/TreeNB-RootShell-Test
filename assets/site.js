@@ -23,6 +23,12 @@
     });
   }
 
+  var avatar = document.querySelector('.brand-avatar');
+  if (avatar && window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    avatar.removeAttribute('autoplay');
+    avatar.pause();
+  }
+
   function showStatus(message) {
     var node = document.getElementById('copy-status');
     if (node) node.textContent = message;
