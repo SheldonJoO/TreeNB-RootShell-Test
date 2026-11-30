@@ -1,0 +1,57 @@
+{
+  "schemaVersion": 1,
+  "kind": "treenb-rootshell-experimental-test",
+  "officialUpdateManifest": false,
+  "publishedAt": "2026-11-30",
+  "page": "https://tree.idoer.help/",
+  "command": "wget -qO- https://tree.idoer.help/install.sh | sh -s -- https://tree.idoer.help/treenb-rootshell-202611300746.wasm",
+  "engine": {
+    "name": "treenb-rootshell-202611300746.wasm",
+    "build": "202611300746",
+    "size": 3363310,
+    "sha256": "d898f713af5520ccb2ca8d52b75fe57eb34c6429b78e1c6c3057a97b54bc8f64",
+    "url": "https://tree.idoer.help/treenb-rootshell-202611300746.wasm",
+    "runtime": "wasi-preview-1"
+  },
+  "installer": {
+    "name": "install.sh",
+    "size": 4388,
+    "sha256": "6a4fb3237d52558cb759787eb685b43bc119db403f834b45003262bf6b888b4d",
+    "url": "https://tree.idoer.help/install.sh"
+  },
+  "package": {
+    "source": "TreeNB",
+    "marketingVersion": "1.4.8",
+    "displayVersion": "1.0.261129",
+    "build": "202611292115",
+    "bundleIdentifier": "com.openssai.app",
+    "widgetBundleIdentifier": "com.openssai.app.AltWidgetExtension",
+    "appGroup": "group.com.openssai.app",
+    "minimumOSVersion": "15.0",
+    "packageType": "unsigned_ipa",
+    "size": 21030483,
+    "sha256": "244ff8c4713a9696824e1c68df56d507a4bdfe2dba976ad455ac39b41b73c3bf",
+    "url": "https://TreeNB.idoer.help/downloads/TreeNB-202611292115-unsigned.ipa"
+  },
+  "upstream": {
+    "project": "BariStore",
+    "version": "v1.2.3",
+    "commit": "25f161c10df1f84af4bd06cad6ae1ff9b06fbf4f",
+    "url": "https://github.com/barismd/BariStore",
+    "license": "MIT"
+  },
+  "policy": {
+    "lockedMainBundleIdentifier": true,
+    "requiredAppGroup": true,
+    "injectAlternativeCertificate": false,
+    "allowCertificateRevocation": false,
+    "modifyBundleIdentifier": false,
+    "reuseUnrelatedAppID": false
+  },
+  "acceptance": {
+    "offlineInstallerTestsPassed": true,
+    "reproducibleWasmBuildVerified": true,
+    "fixedIpaPreflightPassed": true,
+    "rootShellDeviceInstallVerified": false
+  }
+}

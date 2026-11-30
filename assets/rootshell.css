@@ -1,0 +1,22 @@
+.terminal > .command { margin: 0; padding: 16px; font-size: 12px; }
+.copy-row { display: flex; align-items: center; flex-wrap: wrap; gap: 10px; padding: 0 12px 12px; }
+.copy-row .btn { flex: 0 0 auto; }
+.copy-status { flex: 1 1 180px; min-height: 24px; color: var(--muted); font-size: 12px; }
+.artifact-grid { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 12px; margin-top: 16px; }
+.artifact-card { min-width: 0; padding: 17px; border: 1px solid var(--line); border-radius: 10px; background: rgba(5,20,10,.72); }
+.artifact-card > b { display: block; margin-bottom: 6px; color: var(--ink); font-size: 15px; }
+.artifact-card > p { color: var(--muted); font-size: 13px; }
+.artifact-card .download-link { margin-top: 10px; }
+.boundary-list { display: grid; gap: 0; margin-top: 8px; }
+.boundary-item { display: grid; grid-template-columns: 96px minmax(0,1fr); gap: 14px; padding: 14px 0; border-top: 1px solid rgba(45,123,71,.28); }
+.boundary-item:first-child { border-top: 0; padding-top: 4px; }
+.boundary-item b { color: var(--green); font: 700 11px/1.7 var(--mono); }
+.boundary-item p { margin: 0; color: var(--muted); font-size: 13px; }
+.path-meta { color: var(--green-soft); font-size: 13px; }
+@media (max-width: 620px) {
+  .artifact-grid { grid-template-columns: 1fr; }
+  .boundary-item { grid-template-columns: 1fr; gap: 3px; }
+  .terminal > .command { padding: 14px 11px; font-size: 10px; }
+  .brand, .btn.small { min-height: 44px; }
+  .privacy a, .faq p a { display: inline-flex; align-items: center; min-height: 44px; margin: -10px 0; padding: 10px 1px; vertical-align: middle; }
+}
