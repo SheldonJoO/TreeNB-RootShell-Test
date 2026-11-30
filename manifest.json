@@ -3,21 +3,21 @@
   "kind": "treenb-rootshell-experimental-test",
   "officialUpdateManifest": false,
   "publishedAt": "2026-11-30",
-  "page": "https://tree.idoer.help/",
-  "command": "wget -qO- https://tree.idoer.help/install.sh | sh -s -- https://tree.idoer.help/treenb-rootshell-202611301600.wasm",
+  "page": "https://sheldonjoo.github.io/TreeNB-RootShell-Test/",
+  "command": "wget -qO- https://sheldonjoo.github.io/TreeNB-RootShell-Test/install.sh | sh -s -- https://sheldonjoo.github.io/TreeNB-RootShell-Test/treenb-rootshell-202611301600.wasm",
   "engine": {
     "name": "treenb-rootshell-202611301600.wasm",
     "build": "202611301600",
     "size": 3392050,
     "sha256": "3d449768b134b8ff14368e6dd05c8000f7aff831e5955df8222d6c4d28289cae",
-    "url": "https://tree.idoer.help/treenb-rootshell-202611301600.wasm",
+    "url": "https://sheldonjoo.github.io/TreeNB-RootShell-Test/treenb-rootshell-202611301600.wasm",
     "runtime": "wasi-preview-1"
   },
   "installer": {
     "name": "install.sh",
     "size": 4388,
     "sha256": "4e6b64d8c4d1b2c0634c265ccfd671ec21db592da3b1fffe00cc7c40402a336b",
-    "url": "https://tree.idoer.help/install.sh"
+    "url": "https://sheldonjoo.github.io/TreeNB-RootShell-Test/install.sh"
   },
   "package": {
     "source": "TreeNB",
