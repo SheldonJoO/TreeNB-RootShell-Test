@@ -363,6 +363,47 @@ index fd1973d..a1a504e 100644
      #[test]
      fn livecontainer_url_round_trips() {
          let p12 = [0xFBu8, 0xFF, 0xBF, 0x00, 0x3E];
+diff --git a/src/log.rs b/src/log.rs
+index f170daa..a5bbb4e 100644
+--- a/src/log.rs
++++ b/src/log.rs
+@@ -39,6 +39,15 @@ pub fn stamp() -> String {
+ 
+ /// The log file, kept open: each opening is a call to rootshell.
+ static FILE: Mutex<Option<std::fs::File>> = Mutex::new(None);
++static FILE_ERROR: Mutex<Option<String>> = Mutex::new(None);
++
++fn set_file_error(message: String) {
++    *FILE_ERROR.lock().unwrap_or_else(|e| e.into_inner()) = Some(message);
++}
++
++pub fn file_error() -> Option<String> {
++    FILE_ERROR.lock().unwrap_or_else(|e| e.into_inner()).clone()
++}
+ 
+ pub fn line(text: impl AsRef<str>) {
+     let entry = format!("{} {}", stamp(), text.as_ref());
+@@ -54,11 +63,18 @@ pub fn line(text: impl AsRef<str>) {
+         trim(&path);
+     }
+     if file.is_none() {
+-        *file = std::fs::OpenOptions::new().create(true).append(true).open(&path).ok();
++        match std::fs::OpenOptions::new().create(true).append(true).open(&path) {
++            Ok(opened) => {
++                *file = Some(opened);
++                *FILE_ERROR.lock().unwrap_or_else(|e| e.into_inner()) = None;
++            }
++            Err(e) => set_file_error(format!("{}: {e}", path.display())),
++        }
+     }
+     if let Some(f) = file.as_mut() {
+-        if f.write_all(format!("{entry}\n").as_bytes()).is_err() {
++        if let Err(e) = f.write_all(format!("{entry}\n").as_bytes()) {
+             *file = None;
++            set_file_error(format!("{}: {e}", path.display()));
+         }
+     }
+     recent.push(entry);
 diff --git a/src/main.rs b/src/main.rs
 index 17f85db..8084122 100644
 --- a/src/main.rs
@@ -377,10 +418,10 @@ index 17f85db..8084122 100644
  
 diff --git a/src/treenb.rs b/src/treenb.rs
 new file mode 100644
-index 0000000..6ca9ba5
+index 0000000..2b4fa0f
 --- /dev/null
 +++ b/src/treenb.rs
-@@ -0,0 +1,292 @@
+@@ -0,0 +1,298 @@
 +#![allow(dead_code, unused_imports)]
 +
 +mod app;
@@ -591,6 +632,12 @@ index 0000000..6ca9ba5
 +        used();
 +        return respond(&mut stream, "200 OK", "text/plain", b"treenb-rootshell").await;
 +    }
++    if method == "GET" && route == "/api/logs" {
++        used();
++        let value = json!({"lines": log::recent(), "file_error": log::file_error(),
++                           "home": state::home().to_string_lossy()});
++        return respond(&mut stream, "200 OK", "application/json", value.to_string().as_bytes()).await;
++    }
 +    if method == "GET" && route == "/api/state" {
 +        let s = app.snapshot();
 +        let value = json!({"setup": s["setup"], "task": s["task"], "question": s["question"],
@@ -780,25 +827,29 @@ index 0000000..e714146
 +}
 diff --git a/ui/treenb.html b/ui/treenb.html
 new file mode 100644
-index 0000000..c87b496
+index 0000000..5fedfde
 --- /dev/null
 +++ b/ui/treenb.html
-@@ -0,0 +1,18 @@
+@@ -0,0 +1,22 @@
 +<!doctype html>
 +<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="color-scheme" content="dark"><title>TreeNB RootShell 测试</title>
 +<style>
-+:root{color-scheme:dark;--bg:#0b100e;--card:#151d19;--line:#2b3a31;--text:#edf5ef;--muted:#9cad9f;--green:#65e39a}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:15px/1.5 -apple-system,BlinkMacSystemFont,"PingFang SC",sans-serif}main{width:min(100%,520px);margin:auto;padding:max(20px,env(safe-area-inset-top)) 16px calc(24px + env(safe-area-inset-bottom))}h1{font-size:25px;margin:0 0 4px}small,p{color:var(--muted)}header{padding:8px 2px 18px}.badge{display:inline-block;color:var(--green);border:1px solid #315840;border-radius:999px;padding:3px 9px;font-size:12px;margin-bottom:12px}.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px;margin:12px 0}.steps{display:grid;gap:10px}.step{display:flex;gap:12px;align-items:flex-start}.n{flex:0 0 26px;height:26px;border-radius:50%;display:grid;place-items:center;background:#26382d;color:var(--green);font-weight:700}.ok{color:var(--green)}button,input{font:inherit}button{width:100%;min-height:48px;border-radius:13px;border:1px solid var(--line);background:#223028;color:var(--text);padding:11px 14px;margin-top:10px;font-weight:650}button.primary{background:var(--green);color:#07130b;border-color:var(--green)}button:disabled{opacity:.45}input{width:100%;min-height:48px;margin-top:8px;border:1px solid var(--line);border-radius:13px;background:#0e1511;color:var(--text);padding:11px 13px}label{display:block;font-size:13px;color:var(--muted);margin-top:10px}#status{white-space:pre-wrap;overflow-wrap:anywhere}#error{color:#ff9d9d;white-space:pre-wrap}.hash{font:11px/1.5 ui-monospace,monospace;overflow-wrap:anywhere;color:#7f9486}.footer{text-align:center;font-size:12px;padding:10px}.link{color:var(--green)}
++:root{color-scheme:dark;--bg:#0b100e;--card:#151d19;--line:#2b3a31;--text:#edf5ef;--muted:#9cad9f;--green:#65e39a}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:15px/1.5 -apple-system,BlinkMacSystemFont,"PingFang SC",sans-serif}main{width:min(100%,520px);margin:auto;padding:max(20px,env(safe-area-inset-top)) 16px calc(24px + env(safe-area-inset-bottom))}h1{font-size:25px;margin:0 0 4px}small,p{color:var(--muted)}header{padding:8px 2px 18px}.badge{display:inline-block;color:var(--green);border:1px solid #315840;border-radius:999px;padding:3px 9px;font-size:12px;margin-bottom:12px}.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px;margin:12px 0}.steps{display:grid;gap:10px}.step{display:flex;gap:12px;align-items:flex-start}.n{flex:0 0 26px;height:26px;border-radius:50%;display:grid;place-items:center;background:#26382d;color:var(--green);font-weight:700}.ok{color:var(--green)}button,input{font:inherit}button{width:100%;min-height:48px;border-radius:13px;border:1px solid var(--line);background:#223028;color:var(--text);padding:11px 14px;margin-top:10px;font-weight:650}button.primary{background:var(--green);color:#07130b;border-color:var(--green)}button:disabled{opacity:.45}input{width:100%;min-height:48px;margin-top:8px;border:1px solid var(--line);border-radius:13px;background:#0e1511;color:var(--text);padding:11px 13px}label{display:block;font-size:13px;color:var(--muted);margin-top:10px}#status{white-space:pre-wrap;overflow-wrap:anywhere}#error{color:#ff9d9d;white-space:pre-wrap}.hash{font:11px/1.5 ui-monospace,monospace;overflow-wrap:anywhere;color:#7f9486}.footer{text-align:center;font-size:12px;padding:10px}.link{color:var(--green)}details{background:#0e1511;border:1px solid var(--line);border-radius:12px;padding:10px 12px;margin-top:12px}summary{cursor:pointer;color:var(--green);font-weight:650;min-height:30px}pre{white-space:pre-wrap;overflow-wrap:anywhere;max-height:38vh;overflow:auto;margin:8px 0 0;font:11px/1.5 ui-monospace,monospace;color:#b7c8bc}#logMeta{font-size:12px;margin-top:8px}#logError{color:#ff9d9d}button.compact{min-height:40px;font-size:13px}
 +</style></head><body><main>
 +<header><span class="badge">固定测试包 · 不接 TreeNB 更新链</span><h1>TreeNB RootShell 测试</h1><p>1.4.8 · build 202611292115 · iOS 15+</p></header>
 +<section class="card"><b>运行环境</b><p>仅支持仍保留 WASI Runtime 的 RootShell 构建；App Store 1.0.17-184 起已移除该能力。需连接 Wi-Fi、打开 LocalDevVPN、系统开发者模式与位置日记模式。</p></section>
 +<section class="card"><div class="steps"><div class="step"><span class="n">1</span><div><b>连接 Wi-Fi 与 LocalDevVPN</b><p>在系统开发者模式中允许配对；位置日记模式需开启，避免 RootShell 在 Safari 中暂停。</p></div></div><div class="step"><span class="n">2</span><div><b>配对 iPhone</b><p id="pair">尚未配对</p><button id="pairBtn">开始配对</button></div></div><div class="step"><span class="n">3</span><div><b>使用测试引擎登录 Apple ID</b><p>必须使用当前管理 <span class="link">com.openssai.app</span> 及其 App ID 的 Apple ID 团队；其他团队无法续签这个固定身份。凭据只保存在本机 <span class="link">~/.treenb-rootshell-test</span>，不会写入 TreeNB 的账号、证书或更新存储。</p><div id="account"></div><form id="loginForm"><label>Apple ID<input id="email" type="email" autocomplete="username" required></label><label>密码<input id="password" type="password" autocomplete="current-password" required></label><button id="loginBtn">登录测试引擎</button></form></div></div></div></section>
 +<section class="card"><b>覆盖安装 TreeNB</b><p>主 App、小组件与 App Group 身份均锁定。不会生成新的 App 身份，也不会向 TreeNB 注入重新导出的 p12。证书已满时直接停止，不列出、不吊销任何证书。</p><button id="installBtn" class="primary">下载、校验并覆盖安装</button><div id="status" aria-live="polite">等待操作</div><div id="error" role="alert"></div></section>
 +<section class="card"><b>固定包校验</b><small>SHA-256</small><div class="hash">244ff8c4713a9696824e1c68df56d507a4bdfe2dba976ad455ac39b41b73c3bf</div><p>下载大小不符、哈希不符、身份错误或扩展缺失时，会在安装前停止。失败不会自动卸载或覆盖已有 App 数据。</p></section>
++<section class="card"><details id="logBox"><summary id="logSummary">诊断日志</summary><div id="logMeta"></div><div id="logError" role="alert"></div><pre id="logLines" aria-live="polite">正在读取引擎内存日志…</pre><button id="copyLog" class="compact">复制诊断日志</button></details></section>
 +<div class="footer">BariStore v1.2.3 架构验证 · MIT · 非正式发布渠道</div>
 +</main><script>
 +const $=id=>document.getElementById(id);let state={},timer;
 +function show(){const s=state.setup||{},t=state.task||{},q=state.question;$('pair').textContent=s.paired?'已配对 · '+((s.device_name||'iPhone')):'尚未配对';$('pair').className=s.paired?'ok':'';$('pairBtn').disabled=!!t.title&&!t.done;$('account').textContent=s.signed_in?'已登录 · '+s.email:'尚未登录';$('installBtn').disabled=!s.paired||!s.signed_in||!!t.title&&!t.done;$('installBtn').textContent=t.title&&!t.done?'正在处理…':t.error?'重试覆盖安装':'下载、校验并覆盖安装';$('status').textContent=t.title?[t.title,t.step,t.progress==null?'':t.progress+'%'].filter(Boolean).join('\n'):'等待操作';$('error').textContent=t.error||'';if(q&&!$('answer')){const box=document.createElement('div');box.id='answer';box.innerHTML='<b></b><p></p><input autocomplete="one-time-code"><button>提交</button>';box.querySelector('b').textContent=q.title;box.querySelector('p').textContent=q.message;(q.options||[]).forEach((v,i)=>{const b=document.createElement('button');b.textContent=v.split('\t').pop();b.onclick=()=>act({action:'answer',id:q.id,value:v});box.appendChild(b)});box.querySelector('input').placeholder='验证码 / 团队选择';box.querySelector('button').onclick=()=>{const value=box.querySelector('input').value;act({action:'answer',id:q.id,value})};$('account').appendChild(box)}if(!q)$('answer')?.remove()}
-+async function load(){try{const r=await fetch('api/state',{cache:'no-store'});if(!r.ok)throw Error('HTTP '+r.status);state=await r.json();show()}catch(e){$('error').textContent='连接测试引擎失败：'+e.message}}
++async function load(){try{const r=await fetch('api/state',{cache:'no-store'});if(!r.ok)throw Error('HTTP '+r.status);state=await r.json();show();if($('logBox').open)loadLogs()}catch(e){$('error').textContent='连接测试引擎失败：'+e.message}}
++let logLines=[];
++async function loadLogs(){try{const r=await fetch('api/logs',{cache:'no-store'});if(!r.ok)throw Error('HTTP '+r.status);const j=await r.json();logLines=j.lines||[];$('logLines').textContent=logLines.join('\n')||'暂无日志';$('logSummary').textContent='诊断日志（'+logLines.length+'）';$('logMeta').textContent='状态目录：'+(j.home||'未知');$('logError').textContent=j.file_error?'日志文件写入失败：'+j.file_error:'';$('logLines').scrollTop=$('logLines').scrollHeight}catch(e){$('logError').textContent='读取引擎日志失败：'+e.message}}
++async function copyLog(){const text=logLines.join('\n');try{await navigator.clipboard.writeText(text)}catch{const t=document.createElement('textarea');t.value=text;document.body.appendChild(t);t.select();document.execCommand('copy');t.remove()}$('copyLog').textContent='已复制';setTimeout(()=>$('copyLog').textContent='复制诊断日志',1200)}
 +async function act(body){$('error').textContent='';try{const r=await fetch('api/action',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)});const j=await r.json();if(!j.ok)throw Error(j.message||'操作失败');await load()}catch(e){$('error').textContent=e.message}}
-+$('pairBtn').onclick=()=>act({action:'pair'});$('loginForm').onsubmit=e=>{e.preventDefault();act({action:'login',email:$('email').value,password:$('password').value});$('password').value=''};$('installBtn').onclick=()=>{if(confirm('将覆盖安装 com.openssai.app。继续？'))act({action:'install'})};load();timer=setInterval(load,1200);
++$('pairBtn').onclick=()=>act({action:'pair'});$('loginForm').onsubmit=e=>{e.preventDefault();act({action:'login',email:$('email').value,password:$('password').value});$('password').value=''};$('installBtn').onclick=()=>{if(confirm('将覆盖安装 com.openssai.app。继续？'))act({action:'install'})};$('logBox').ontoggle=()=>{if($('logBox').open)loadLogs()};$('copyLog').onclick=copyLog;load();loadLogs();timer=setInterval(load,1200);
 +</script></body></html>

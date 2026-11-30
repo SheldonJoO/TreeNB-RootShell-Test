@@ -12,8 +12,8 @@
 <meta property="og:title" content="TreeNB RootShell 一键安装测试">
 <meta property="og:description" content="一条命令启动固定版 TreeNB 安装测试；不是正式更新通道。">
 <meta property="og:url" content="https://tree.idoer.help/">
-<meta property="og:image" content="https://tree.idoer.help/assets/social-card.png">
-<meta property="og:image:secure_url" content="https://tree.idoer.help/assets/social-card.png">
+<meta property="og:image" content="https://tree.idoer.help/assets/social-card-202611301600.png">
+<meta property="og:image:secure_url" content="https://tree.idoer.help/assets/social-card-202611301600.png">
 <meta property="og:image:type" content="image/png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -23,7 +23,7 @@
 <meta name="twitter:creator" content="@SheldonJo_O">
 <meta name="twitter:title" content="TreeNB RootShell 一键安装测试">
 <meta name="twitter:description" content="固定引擎、固定 IPA、固定哈希。仅用于 RootShell 实验测试。">
-<meta name="twitter:image" content="https://tree.idoer.help/assets/social-card.png">
+<meta name="twitter:image" content="https://tree.idoer.help/assets/social-card-202611301600.png">
 <title>TreeNB RootShell 一键安装测试 | 实验</title>
 <link rel="icon" href="assets/treenb-avatar-poster.png">
 <link rel="stylesheet" href="assets/site.css">
@@ -62,7 +62,7 @@
       </div>
       <div class="meta-row">
         <span class="tag"><b>实验测试</b> · 非正式更新通道</span>
-        <span class="tag">引擎 202611300746</span>
+        <span class="tag">引擎 202611301600</span>
         <span class="tag">TreeNB 1.4.8 / 2115</span>
         <span class="tag">iOS 15.0+</span>
         <span class="tag">无需越狱</span>
@@ -77,14 +77,14 @@
         <p>不要在多台设备或同时开着的多个 RootShell 窗口中重复粘贴。等待下载、哈希校验和 WASM 能力探针全部结束。</p>
       </div>
       <div class="terminal">
-        <div class="terminal-bar"><span>rootshell@treenb ~ %</span><small>PINNED / 202611300746</small></div>
-        <pre id="rootshell-command" class="command">wget -qO- https://tree.idoer.help/install.sh | sh -s -- https://tree.idoer.help/treenb-rootshell-202611300746.wasm</pre>
+        <div class="terminal-bar"><span>rootshell@treenb ~ %</span><small>PINNED / 202611301600</small></div>
+        <pre id="rootshell-command" class="command">wget -qO- https://tree.idoer.help/install.sh | sh -s -- https://tree.idoer.help/treenb-rootshell-202611301600.wasm</pre>
         <div class="copy-row">
           <button class="btn small" type="button" data-copy="#rootshell-command" data-copy-message="命令已复制，请粘贴到 RootShell 本地 Shell。">复制命令</button>
           <span id="copy-status" class="copy-status" role="status" aria-live="polite">复制后直接运行，不需要先下载到电脑。</span>
         </div>
       </div>
-      <div class="ok"><strong>这条命令做什么。</strong>通过 HTTPS 读取安装器，下载固定 WASM，核对 3,363,310 字节与 SHA256，再以隔离状态目录探针并启动。探针失败时不会替换旧引擎。</div>
+      <div class="ok"><strong>这条命令做什么。</strong>通过 HTTPS 读取安装器，下载固定 WASM，核对 3,392,050 字节与 SHA256，再以隔离状态目录探针并启动。探针失败时不会替换旧引擎。</div>
       <p class="path-meta">重新打开已安装的测试引擎：再次运行同一条命令即可。安装器会优先复用已经运行的实例。</p>
     </section>
 
@@ -150,14 +150,14 @@
       <div class="artifact-grid">
         <article class="artifact-card">
           <b>RootShell WASM 引擎</b>
-          <p>202611300746 · 3,363,310 字节</p>
-          <p class="hash">SHA256<br>d898f713af5520ccb2ca8d52b75fe57eb34c6429b78e1c6c3057a97b54bc8f64</p>
-          <a class="download-link" href="treenb-rootshell-202611300746.wasm" download><span>下载固定 WASM</span><span>↓</span></a>
+          <p>202611301600 · 3,392,050 字节</p>
+          <p class="hash">SHA256<br>3d449768b134b8ff14368e6dd05c8000f7aff831e5955df8222d6c4d28289cae</p>
+          <a class="download-link" href="treenb-rootshell-202611301600.wasm" download><span>下载固定 WASM</span><span>↓</span></a>
         </article>
         <article class="artifact-card">
           <b>安装器 install.sh</b>
           <p>4,388 字节 · 支持 --help / --update</p>
-          <p class="hash">SHA256<br>6a4fb3237d52558cb759787eb685b43bc119db403f834b45003262bf6b888b4d</p>
+          <p class="hash">SHA256<br>4e6b64d8c4d1b2c0634c265ccfd671ec21db592da3b1fffe00cc7c40402a336b</p>
           <a class="download-link" href="install.sh" download><span>查看或下载安装器</span><span>↓</span></a>
         </article>
         <article class="artifact-card">
@@ -204,6 +204,7 @@
         <details><summary>大小或 SHA256 不符</summary><p>立即停止。不要手动改安装器里的期望值；重新从本页下载，并核对下载链接和 <code>SHA256SUMS.txt</code>。</p></details>
         <details><summary>本机页面打不开或切到后台就中断</summary><p>检查本地网络权限、Location Diary Mode 与位置权限，再按 RootShell 输出的本地地址重新打开。</p></details>
         <details><summary>提示没有可用 App ID</summary><p>登录管理 <code>com.openssai.app</code> 的 Apple ID 团队。引擎不会借用其他 App ID，也不会修改 TreeNB 包名。</p></details>
+        <details><summary>登录报错，或终端没有日志</summary><p>打开测试工作台底部的“诊断日志”，保持展开后重新登录一次，再点“复制诊断日志”。这里直接读取引擎内存日志，不依赖 <code>.log</code> 文件或终端回显；反馈时只保留报错前后内容，不要发送密码或验证码。</p></details>
         <details><summary>安装后没有覆盖原 Tree App</summary><p>停止重复安装，核对系统里原 App 的包名和签名团队，并保留错误截图到 <a href="https://github.com/SheldonJoO/TreeNB/issues" target="_blank" rel="noopener noreferrer">TreeNB Issues</a> 反馈。</p></details>
       </div>
     </section>
@@ -211,7 +212,7 @@
 
   <footer class="site-footer">
     <div class="footer-row">
-      <span>TreeNB RootShell Test · Build 202611300746</span>
+      <span>TreeNB RootShell Test · Build 202611301600</span>
       <span>仅用于实验测试 · 不自动吊销证书</span>
     </div>
     <div class="footer-links">

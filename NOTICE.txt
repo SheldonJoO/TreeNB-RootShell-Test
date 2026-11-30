@@ -1,5 +1,5 @@
 TreeNB RootShell test engine
-Build: 202611300746
+Build: 202611301600
 
 This experimental engine is based on BariStore v1.2.3
 (commit 25f161c10df1f84af4bd06cad6ae1ff9b06fbf4f).
@@ -8,7 +8,8 @@ Upstream license: MIT (see LICENSE-BariStore)
 
 TreeNB modifications add a fixed TreeNB 1.4.8 / 202611292115 installer,
 a dedicated local page, locked bundle identities, package verification,
-and a prohibition on certificate revocation.
+in-memory diagnostic logs with file-write error reporting, and a
+prohibition on certificate revocation.
 
 Corresponding source for the modified engine:
 - source/treenb-v1.2.3.patch
@@ -19,9 +20,9 @@ Rebuild from this directory with:
   sh source/build.sh /tmp/treenb-rootshell-rebuild.wasm
 
 Published engine:
-  treenb-rootshell-202611300746.wasm
-  size: 3363310 bytes
-  SHA256: d898f713af5520ccb2ca8d52b75fe57eb34c6429b78e1c6c3057a97b54bc8f64
+  treenb-rootshell-202611301600.wasm
+  size: 3392050 bytes
+  SHA256: 3d449768b134b8ff14368e6dd05c8000f7aff831e5955df8222d6c4d28289cae
 
 TreeNB main project: https://github.com/SheldonJoO/TreeNB
 TreeNB license: AGPL-3.0 (see LICENSE-TreeNB)
