@@ -10,6 +10,8 @@
   Cache-Control: no-cache
 /treenb-rootshell-202611301600.wasm
   Cache-Control: public, max-age=31536000, immutable
+/assets/social-card-202611301700.png
+  Cache-Control: public, max-age=86400
 /assets/social-card-202611301600.png
   Cache-Control: public, max-age=86400
 /assets/social-card.png
