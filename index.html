@@ -5,15 +5,15 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <meta name="theme-color" content="#050a07">
 <meta name="description" content="TreeNB RootShell 一键安装实验测试页：固定 WASM 引擎、固定 IPA、固定 SHA256，附完整运行前提与风险说明。">
-<link rel="canonical" href="https://sheldonjoo.github.io/TreeNB-RootShell-Test/">
+<link rel="canonical" href="https://tree.idoer.help/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="TreeNB RootShell Test">
 <meta property="og:locale" content="zh_CN">
 <meta property="og:title" content="TreeNB RootShell 一键安装测试">
 <meta property="og:description" content="一条命令启动固定版 TreeNB 安装测试；不是正式更新通道。">
-<meta property="og:url" content="https://sheldonjoo.github.io/TreeNB-RootShell-Test/">
-<meta property="og:image" content="https://sheldonjoo.github.io/TreeNB-RootShell-Test/assets/social-card-202611301600.png">
-<meta property="og:image:secure_url" content="https://sheldonjoo.github.io/TreeNB-RootShell-Test/assets/social-card-202611301600.png">
+<meta property="og:url" content="https://tree.idoer.help/">
+<meta property="og:image" content="https://tree.idoer.help/assets/social-card-202611301600.png">
+<meta property="og:image:secure_url" content="https://tree.idoer.help/assets/social-card-202611301600.png">
 <meta property="og:image:type" content="image/png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -23,7 +23,7 @@
 <meta name="twitter:creator" content="@SheldonJo_O">
 <meta name="twitter:title" content="TreeNB RootShell 一键安装测试">
 <meta name="twitter:description" content="固定引擎、固定 IPA、固定哈希。仅用于 RootShell 实验测试。">
-<meta name="twitter:image" content="https://sheldonjoo.github.io/TreeNB-RootShell-Test/assets/social-card-202611301600.png">
+<meta name="twitter:image" content="https://tree.idoer.help/assets/social-card-202611301600.png">
 <title>TreeNB RootShell 一键安装测试 | 实验</title>
 <link rel="icon" href="assets/treenb-avatar-poster.png?v=202611301600">
 <link rel="stylesheet" href="assets/site.css?v=202611301600">
@@ -69,7 +69,7 @@
       </div>
     </section>
 
-    <div class="notice"><strong>先看边界。</strong>当前 TreeNB 是未签名 IPA，仍需要在设备上登录 Apple ID 并完成签名。本测试不接入 TreeNB 账号、证书或在线更新系统，也不会自动吊销任何开发证书；覆盖安装前请备份树 App 数据。<br><strong>地址说明。</strong>tree.idoer.help 的 HTTPS 证书尚未签发，本页临时使用可校验的 GitHub Pages HTTPS 地址；请只复制下方当前命令。</div>
+    <div class="notice"><strong>先看边界。</strong>当前 TreeNB 是未签名 IPA，仍需要在设备上登录 Apple ID 并完成签名。本测试不接入 TreeNB 账号、证书或在线更新系统，也不会自动吊销任何开发证书；覆盖安装前请备份树 App 数据。</div>
 
     <section class="section" id="command" aria-labelledby="command-title">
       <div class="section-head">
@@ -78,7 +78,7 @@
       </div>
       <div class="terminal">
         <div class="terminal-bar"><span>rootshell@treenb ~ %</span><small>PINNED / 202611301600</small></div>
-        <pre id="rootshell-command" class="command">wget -qO- https://sheldonjoo.github.io/TreeNB-RootShell-Test/install.sh | sh -s -- https://sheldonjoo.github.io/TreeNB-RootShell-Test/treenb-rootshell-202611301600.wasm</pre>
+        <pre id="rootshell-command" class="command">wget -qO- https://tree.idoer.help/install.sh | sh -s -- https://tree.idoer.help/treenb-rootshell-202611301600.wasm</pre>
         <div class="copy-row">
           <button class="btn small" type="button" data-copy="#rootshell-command" data-copy-message="命令已复制，请粘贴到 RootShell 本地 Shell。">复制命令</button>
           <span id="copy-status" class="copy-status" role="status" aria-live="polite">复制后直接运行，不需要先下载到电脑。</span>
